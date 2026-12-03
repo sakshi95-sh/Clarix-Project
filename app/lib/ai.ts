@@ -25,7 +25,11 @@ export async function generateResponse(
       }),
     },
   );
-
+if (!response.ok) {
+  const errorText = await response.text();
+  console.error("OpenRouter error:", response.status, errorText);
+  throw new Error(`OpenRouter request failed: ${response.status}`);
+}
   if (!response.body) {
     throw new Error("No response body");
   }
