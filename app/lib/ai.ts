@@ -10,7 +10,7 @@ export async function generateResponse(
         Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "anthropic/claude-3-haiku",
+        model: "anthropic/claude-haiku-4.5",
         stream: true,
         messages: [
           {
