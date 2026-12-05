@@ -50,7 +50,6 @@ export default function ChatPage() {
 
   const handleChatSelect = async (chatId: string) => {
     setChatId(chatId);
-    console.log("CHAT ID------",chatId)
     const response = await fetch(`/api/messages?chatId=${chatId}`);
 
     const data = await response.json();

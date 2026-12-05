@@ -40,15 +40,10 @@ export default function Feedback({ onClose }: { onClose: () => void }) {
       });
 
       const data = await res.json();
-
-      console.log(data);
-
       toast.success("Feedback submitted 🎉");
 
       onClose();
     } catch (error) {
-      console.log(error);
-
       setError("Failed to submit feedback");
     }
   };

@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
 
     const token = await new jose.SignJWT({ userID: user.id })
       .setProtectedHeader({ alg: 'HS256' })
-      .setExpirationTime('1h')
+      .setExpirationTime('7d')
     .sign(secret)
 
 
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
-      maxAge: 60 * 60, // 1 hour
+      maxAge: 7 * 24 * 60 * 60, 
       path: "/",
     });
 
